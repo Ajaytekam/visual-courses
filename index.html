@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Visual Courses · Go, Rust &amp; React</title>
+    <title>Visual Courses · Go, Rust, Backend, React, Bash, Python, Terraform, Docker, GHA &amp; K8s</title>
     <style>
       :root {
         --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
@@ -25,6 +25,24 @@
         --react: #0d82a6;
         --react-soft: #dcf1f8;
         --react-ink: #08566e;
+        --bash: #378f59;
+        --bash-soft: #dcf1e3;
+        --bash-ink: #1f6139;
+        --py: #c78b14;
+        --py-soft: #fbeecf;
+        --py-ink: #885a08;
+        --tf: #7b42bc;
+        --tf-soft: #eee4fb;
+        --tf-ink: #5a2696;
+        --dkr: #2496ed;
+        --dkr-soft: #dceefb;
+        --dkr-ink: #0f5f9c;
+        --gha: #2563eb;
+        --gha-soft: #dbeafe;
+        --gha-ink: #1d4ed8;
+        --k8s: #326ce5;
+        --k8s-soft: #e0ebff;
+        --k8s-ink: #1e4bb8;
       }
 
       [data-theme="dark"] {
@@ -42,6 +60,18 @@
         --rust-ink: #f4a083;
         --react-soft: rgba(13, 130, 166, 0.2);
         --react-ink: #73d2f0;
+        --bash-soft: rgba(55, 143, 89, 0.2);
+        --bash-ink: #84dba5;
+        --py-soft: rgba(217, 148, 30, 0.2);
+        --py-ink: #f2c46d;
+        --tf-soft: rgba(155, 102, 224, 0.2);
+        --tf-ink: #cfa8ff;
+        --dkr-soft: rgba(36, 150, 237, 0.2);
+        --dkr-ink: #7cc4fa;
+        --gha-soft: rgba(59, 130, 246, 0.2);
+        --gha-ink: #93c5fd;
+        --k8s-soft: rgba(50, 108, 229, 0.22);
+        --k8s-ink: #8bb4ff;
       }
 
       * {
@@ -97,6 +127,8 @@
       }
 
       .theme-btn {
+        position: relative;
+        overflow: hidden;
         display: inline-flex;
         align-items: center;
         gap: 6px;
@@ -109,12 +141,36 @@
         font-size: 0.84rem;
         font-weight: 600;
         cursor: pointer;
-        transition: border-color 0.15s ease, color 0.15s ease;
+        transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .theme-btn::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.25) 50%, transparent 75%);
+        transform: translateX(-120%);
+        transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        pointer-events: none;
       }
 
       .theme-btn:hover {
-        border-color: var(--ink-2);
-        color: var(--ink);
+        transform: translateY(-1.5px);
+        border-color: var(--rust);
+        box-shadow: 0 8px 18px -12px var(--rust);
+      }
+
+      .theme-btn:hover::after {
+        transform: translateX(120%);
+      }
+
+      .theme-btn:hover span {
+        background: linear-gradient(95deg, var(--rust), var(--ink), var(--go));
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: gradientShift 1.8s ease infinite;
       }
 
       .hero {
@@ -200,6 +256,111 @@
         font-size: 1.03rem;
       }
 
+      .search-bar-wrap {
+        margin: 4px auto 22px;
+        max-width: 680px;
+      }
+
+      .search-box {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        border-radius: 14px;
+        border: 1px solid var(--line-2);
+        background: var(--surface);
+        box-shadow: 0 10px 26px -22px rgba(0, 0, 0, 0.35);
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .search-box:focus-within {
+        border-color: var(--rust);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--rust) 16%, transparent);
+      }
+
+      .search-icon {
+        color: var(--muted);
+        flex-shrink: 0;
+      }
+
+      .search-input {
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        color: var(--ink);
+        font: inherit;
+        font-size: 0.96rem;
+      }
+
+      .search-input::placeholder {
+        color: var(--muted);
+      }
+
+      .search-input::-webkit-search-cancel-button {
+        -webkit-appearance: none;
+      }
+
+      .search-meta {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .search-count {
+        font-family: var(--mono);
+        font-size: 0.74rem;
+        color: var(--muted);
+      }
+
+      .search-clear {
+        padding: 3px 8px;
+        border-radius: 7px;
+        border: 1px solid var(--line-2);
+        background: var(--surface-2);
+        color: var(--ink-2);
+        font: inherit;
+        font-size: 0.76rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .search-clear:hover {
+        color: var(--ink);
+        border-color: var(--ink-2);
+      }
+
+      .search-kbd {
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        padding: 2px 6px;
+        border-radius: 6px;
+        border: 1px solid var(--line-2);
+        background: var(--surface-2);
+        color: var(--muted);
+      }
+
+      .card[hidden] {
+        display: none;
+      }
+
+      .empty-state {
+        margin: 20px auto 8px;
+        padding: 28px 20px;
+        max-width: 520px;
+        text-align: center;
+        border-radius: 16px;
+        border: 1px dashed var(--line-2);
+        background: var(--surface);
+        color: var(--ink-2);
+      }
+
+      .empty-state p {
+        margin: 0 0 12px;
+      }
+
       @keyframes heroFadeUp {
         from {
           opacity: 0;
@@ -232,12 +393,14 @@
 
       .grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
         gap: 18px;
         margin-top: 8px;
       }
 
       .card {
+        position: relative;
+        overflow: hidden;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
@@ -249,20 +412,60 @@
         text-decoration: none;
         color: inherit;
         box-shadow: 0 10px 26px -22px rgba(0, 0, 0, 0.35);
-        transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+        transition: transform 0.2s ease, border-color 0.22s ease, box-shadow 0.22s ease;
       }
 
+      .card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(110deg, transparent 28%, rgba(255, 255, 255, 0.16) 50%, transparent 72%);
+        transform: translateX(-125%);
+        transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        pointer-events: none;
+      }
+
+      .card:has(.dot-go)    { --card-accent: var(--go); }
+      .card:has(.dot-rust)  { --card-accent: var(--rust); }
+      .card:has(.dot-react) { --card-accent: var(--react); }
+      .card:has(.dot-bash)  { --card-accent: var(--bash); }
+      .card:has(.dot-py)    { --card-accent: var(--py); }
+      .card:has(.dot-tf)    { --card-accent: var(--tf); }
+      .card:has(.dot-dkr)   { --card-accent: var(--dkr); }
+      .card:has(.dot-gha)   { --card-accent: var(--gha); }
+      .card:has(.dot-k8s)   { --card-accent: var(--k8s); }
+
       .card:hover {
-        transform: translateY(-2px);
-        border-color: var(--line-2);
-        box-shadow: 0 18px 34px -22px rgba(0, 0, 0, 0.42);
+        transform: translateY(-3px);
+        border-color: var(--card-accent, var(--line-2));
+        box-shadow: 0 18px 34px -20px var(--card-accent, rgba(0, 0, 0, 0.42));
+      }
+
+      .card:hover::after {
+        transform: translateX(125%);
+      }
+
+      .card:hover h2,
+      .card:hover .card-foot span:first-child {
+        background: linear-gradient(95deg, var(--card-accent, var(--rust)), var(--ink), var(--card-accent, var(--go)));
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: gradientShift 2s ease infinite;
+      }
+
+      .card:hover .arrow {
+        transform: translateX(4px);
+        color: var(--card-accent, var(--rust));
       }
 
       .card-top {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 10px;
+        flex-wrap: wrap;
+        gap: 8px;
         margin-bottom: 12px;
       }
 
@@ -275,6 +478,8 @@
         font-family: var(--mono);
         font-size: 0.74rem;
         font-weight: 700;
+        white-space: nowrap;
+        flex-shrink: 0;
       }
 
       .lang-go {
@@ -292,10 +497,41 @@
         color: var(--react-ink);
       }
 
+      .lang-bash {
+        background: var(--bash-soft);
+        color: var(--bash-ink);
+      }
+
+      .lang-py {
+        background: var(--py-soft);
+        color: var(--py-ink);
+      }
+
+      .lang-tf {
+        background: var(--tf-soft);
+        color: var(--tf-ink);
+      }
+
+      .lang-dkr {
+        background: var(--dkr-soft);
+        color: var(--dkr-ink);
+      }
+
+      .lang-gha {
+        background: var(--gha-soft);
+        color: var(--gha-ink);
+      }
+
+      .lang-k8s {
+        background: var(--k8s-soft);
+        color: var(--k8s-ink);
+      }
+
       .stats {
         font-family: var(--mono);
-        font-size: 0.75rem;
+        font-size: 0.74rem;
         color: var(--muted);
+        white-space: nowrap;
       }
 
       .card h2 {
@@ -337,6 +573,12 @@
       .dot-go { background: var(--go); }
       .dot-rust { background: var(--rust); }
       .dot-react { background: var(--react); }
+      .dot-bash { background: var(--bash); }
+      .dot-py { background: var(--py); }
+      .dot-tf { background: var(--tf); }
+      .dot-dkr { background: var(--dkr); }
+      .dot-gha { background: var(--gha); }
+      .dot-k8s { background: var(--k8s); }
 
       .card-foot {
         display: flex;
@@ -378,6 +620,127 @@
         color: var(--rust);
         border-bottom-color: var(--rust);
       }
+
+      .shells-panel {
+        margin: 0 auto 24px;
+        padding: 13px 16px;
+        border-radius: 14px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        box-shadow: 0 10px 26px -22px rgba(0, 0, 0, 0.35);
+      }
+
+      .shells-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+      }
+
+      .shells-head strong {
+        font-size: 0.9rem;
+        letter-spacing: -0.01em;
+      }
+
+      .shells-head span {
+        font-family: var(--mono);
+        font-size: 0.74rem;
+        color: var(--muted);
+      }
+
+      .shells-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 8px;
+      }
+
+      .shell-link {
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 7px 10px;
+        border-radius: 9px;
+        border: 1px solid var(--line);
+        background: var(--surface-2);
+        color: var(--ink);
+        text-decoration: none;
+        font-size: 0.8rem;
+        font-weight: 600;
+        white-space: nowrap;
+        transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      }
+
+      .shell-link::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.24) 50%, transparent 75%);
+        transform: translateX(-120%);
+        transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        pointer-events: none;
+      }
+
+      .shell-link:hover::after {
+        transform: translateX(120%);
+      }
+
+      .shell-link span:last-child {
+        position: relative;
+        transition: letter-spacing 0.2s ease;
+      }
+
+      .shell-link .dot {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .shell-link:hover {
+        transform: translateY(-2px);
+        border-color: var(--shell-accent, var(--line-2));
+        box-shadow: 0 8px 20px -12px var(--shell-accent, rgba(0, 0, 0, 0.35));
+      }
+
+      .shell-link:hover .dot {
+        transform: scale(1.35) translateY(-0.5px);
+        box-shadow: 0 0 8px var(--shell-accent, currentColor);
+      }
+
+      .shell-link:hover span:last-child {
+        background: linear-gradient(95deg, var(--shell-accent, var(--rust)), var(--ink), var(--shell-accent, var(--go)));
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        letter-spacing: 0.015em;
+        animation: gradientShift 1.8s ease infinite;
+      }
+
+      .shell-bash { --shell-accent: var(--bash); }
+      .shell-py   { --shell-accent: var(--py); }
+      .shell-dkr  { --shell-accent: var(--dkr); }
+      .shell-tf   { --shell-accent: var(--tf); }
+      .shell-k8s  { --shell-accent: var(--k8s); }
+
+      @media (prefers-reduced-motion: reduce) {
+        .theme-btn,
+        .theme-btn::after,
+        .theme-btn:hover span,
+        .card,
+        .card::after,
+        .card:hover h2,
+        .card:hover .card-foot span:first-child,
+        .shell-link,
+        .shell-link::after,
+        .shell-link .dot,
+        .shell-link:hover span:last-child {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
     </style>
   </head>
   <body>
@@ -403,7 +766,53 @@
         </p>
       </section>
 
-      <main class="grid" aria-label="Visual tutorials">
+      <div class="search-bar-wrap" role="search">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <input
+            id="course-search"
+            class="search-input"
+            type="search"
+            placeholder="Search courses, backends, runtimes, or topics (e.g. go backend, rust, docker, k8s, wasm)…"
+            autocomplete="off"
+            aria-label="Search visual courses"
+          />
+          <div class="search-meta">
+            <span id="search-count" class="search-count">11 / 11</span>
+            <button id="search-clear" class="search-clear" type="button" hidden>Clear</button>
+            <kbd id="search-kbd" class="search-kbd" aria-hidden="true">/</kbd>
+          </div>
+        </div>
+      </div>
+
+      <section class="shells-panel" aria-label="Interactive WASM Shells">
+        <div class="shells-head">
+          <strong>Interactive Browser Shells</strong>
+          <span>Standalone WASM sandboxes · MemFS + built-in <code>vi</code> &amp; <code>nano</code> editors</span>
+        </div>
+        <div class="shells-row">
+          <a class="shell-link shell-bash" href="./shells/bash/">
+            <span class="dot dot-bash"></span><span>Bash Shell</span>
+          </a>
+          <a class="shell-link shell-py" href="./shells/python/">
+            <span class="dot dot-py"></span><span>Python Shell</span>
+          </a>
+          <a class="shell-link shell-dkr" href="./shells/docker/">
+            <span class="dot dot-dkr"></span><span>Docker Shell</span>
+          </a>
+          <a class="shell-link shell-tf" href="./shells/terraform/">
+            <span class="dot dot-tf"></span><span>Terraform Shell</span>
+          </a>
+          <a class="shell-link shell-k8s" href="./shells/kubernetes/">
+            <span class="dot dot-k8s"></span><span>Kubernetes Shell</span>
+          </a>
+        </div>
+      </section>
+
+      <main class="grid" id="course-grid" aria-label="Visual tutorials">
         <a class="card" href="./visual-go-course/">
           <div>
             <div class="card-top">
@@ -469,7 +878,188 @@
             <span class="arrow">→</span>
           </div>
         </a>
+
+        <a class="card" href="./visual-bash-course/">
+          <div>
+            <div class="card-top">
+              <span class="lang-pill lang-bash">Bash</span>
+              <span class="stats">16 chapters · 42 lessons</span>
+            </div>
+            <h2>Learn Bash</h2>
+            <p>
+              Quoting, exit codes, streams, grep/sed/awk/jq pipelines, strict mode, traps, POSIX sh, and 5 shell projects.
+            </p>
+            <ul class="feature-list">
+              <li><span class="dot dot-bash"></span><span>In-browser <code>mvdan/sh</code> Bash WASM + virtual MemFS (~2 MB gz)</span></li>
+              <li><span class="dot dot-bash"></span><span>Interactive quoting, array, pipe subshell &amp; strict labs</span></li>
+              <li><span class="dot dot-bash"></span><span>25+ built-in Unix tools &amp; 5 multi-file shell projects</span></li>
+            </ul>
+          </div>
+          <div class="card-foot">
+            <span>Open Learn Bash</span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
+        <a class="card" href="./visual-python-course/">
+          <div>
+            <div class="card-top">
+              <span class="lang-pill lang-py">Python</span>
+              <span class="stats">16 chapters · 42 lessons</span>
+            </div>
+            <h2>Learn Python</h2>
+            <p>
+              Names &amp; mutability, comprehensions, dataclasses, typing/Protocol, asyncio TaskGroup, sqlite3, and 5 projects.
+            </p>
+            <ul class="feature-list">
+              <li><span class="dot dot-py"></span><span>Self-hosted Pyodide CPython 3.14 WASM + MEMFS (no CDN)</span></li>
+              <li><span class="dot dot-py"></span><span>Interactive aliasing, mutable-default &amp; list growth labs</span></li>
+              <li><span class="dot dot-py"></span><span><code>sqlite3</code>, <code>asyncio</code> &amp; 5 multi-file Python projects</span></li>
+            </ul>
+          </div>
+          <div class="card-foot">
+            <span>Open Learn Python</span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
+        <a class="card" href="./visual-terraform-course/">
+          <div>
+            <div class="card-top">
+              <span class="lang-pill lang-tf">Terraform</span>
+              <span class="stats">16 chapters · 40 lessons</span>
+            </div>
+            <h2>Learn Terraform</h2>
+            <p>
+              HCL2, AWS, GCP, Azure &amp; OCI providers, DAG dependencies, cidrsubnet(), for_each, state/drift, modules, and 5 projects.
+            </p>
+            <ul class="feature-list">
+              <li><span class="dot dot-tf"></span><span>In-browser <code>hcl/v2</code> + <code>go-cty</code> + DAG Plan WASM (~2 MB gz)</span></li>
+              <li><span class="dot dot-tf"></span><span>Side-by-side AWS, GCP, Azure &amp; OCI resource examples</span></li>
+              <li><span class="dot dot-tf"></span><span><code>for_each</code>, drift &amp; lifecycle labs + 5 cloud projects</span></li>
+            </ul>
+          </div>
+          <div class="card-foot">
+            <span>Open Learn Terraform</span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
+        <a class="card" href="./visual-docker-course/">
+          <div>
+            <div class="card-top">
+              <span class="lang-pill lang-dkr">Docker</span>
+              <span class="stats">16 chapters · 38 lessons</span>
+            </div>
+            <h2>Learn Docker</h2>
+            <p>
+              Layer caching, multi-stage distroless/scratch images, PID 1 signals, cgroups, Compose stacks, and 5 projects.
+            </p>
+            <ul class="feature-list">
+              <li><span class="dot dot-dkr"></span><span>In-browser BuildKit Dockerfile AST + Compose WASM (~2 MB gz)</span></li>
+              <li><span class="dot dot-dkr"></span><span>Interactive layer cache, PID 1 &amp; cgroup resource labs</span></li>
+              <li><span class="dot dot-dkr"></span><span>Go, Python, React, Rust &amp; Compose container projects</span></li>
+            </ul>
+          </div>
+          <div class="card-foot">
+            <span>Open Learn Docker</span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
+        <a class="card" href="./visual-gha-course/">
+          <div>
+            <div class="card-top">
+              <span class="lang-pill lang-gha">GitHub Actions</span>
+              <span class="stats">16 chapters · 37 lessons</span>
+            </div>
+            <h2>Learn GitHub Actions</h2>
+            <p>
+              Event triggers, DAG waves, strategy matrices, OIDC cloud auth, script injection defense, reusable workflows, and 5 CI/CD projects.
+            </p>
+            <ul class="feature-list">
+              <li><span class="dot dot-gha"></span><span>In-browser <code>yaml.v3</code> + <code>mvdan/sh</code> Simulator WASM</span></li>
+              <li><span class="dot dot-gha"></span><span>Interactive event trigger, matrix &amp; injection security labs</span></li>
+              <li><span class="dot dot-gha"></span><span>OIDC Federation, SLSA provenance &amp; monorepo fan-out</span></li>
+            </ul>
+          </div>
+          <div class="card-foot">
+            <span>Open Learn GitHub Actions</span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
+        <a class="card" href="./visual-kubernetes-course/">
+          <div>
+            <div class="card-top">
+              <span class="lang-pill lang-k8s">Kubernetes</span>
+              <span class="stats">16 chapters · 38 lessons</span>
+            </div>
+            <h2>Learn Kubernetes</h2>
+            <p>
+              Pod lifecycle, Service selectors, Ingress TLS, QoS &amp; OOMKilled, HPA/PDB, RBAC, NetworkPolicies, and 5 cluster stacks.
+            </p>
+            <ul class="feature-list">
+              <li><span class="dot dot-k8s"></span><span>In-browser multi-doc YAML Reconciler &amp; Admission WASM</span></li>
+              <li><span class="dot dot-k8s"></span><span>Live Service selector, RollingUpdate &amp; QoS tier labs</span></li>
+              <li><span class="dot dot-k8s"></span><span>Multi-file REST API, Ingress, Stateful DB &amp; Canary projects</span></li>
+            </ul>
+          </div>
+          <div class="card-foot">
+            <span>Open Learn Kubernetes</span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
+        <a class="card" href="./visual-go-backend-course/">
+          <div>
+            <div class="card-top">
+              <span class="lang-pill lang-go">Go Backend</span>
+              <span class="stats">16 chapters · 36 lessons</span>
+            </div>
+            <h2>Learn Go Backend</h2>
+            <p>
+              Hardened net/http routing, middleware chains, errors.Is/As contracts, rate limits, workers, probes, slog redaction, and 5 services.
+            </p>
+            <ul class="feature-list">
+              <li><span class="dot dot-go"></span><span>Live in-browser <code>net/http</code> + <code>httptest</code> + <code>slog</code> Yaegi WASM</span></li>
+              <li><span class="dot dot-go"></span><span>Context timeout, token bucket &amp; graceful shutdown labs</span></li>
+              <li><span class="dot dot-go"></span><span>Shortener, Auth Gateway, Webhook Pool, Ledger &amp; Probes</span></li>
+            </ul>
+          </div>
+          <div class="card-foot">
+            <span>Open Learn Go Backend</span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
+        <a class="card" href="./visual-rust-backend-course/">
+          <div>
+            <div class="card-top">
+              <span class="lang-pill lang-rust">Rust Backend</span>
+              <span class="stats">16 chapters · 36 lessons</span>
+            </div>
+            <h2>Learn Rust Backend</h2>
+            <p>
+              Validated newtypes, extractor pipelines, Arc/RwLock state pools, bounded mpsc backpressure, RAII Drop rollbacks, and 5 services.
+            </p>
+            <ul class="feature-list">
+              <li><span class="dot dot-rust"></span><span>Live <code>rustc</code> compilation via Rust Playground API (2024)</span></li>
+              <li><span class="dot dot-rust"></span><span>RwLock vs Mutex, RAII Drop rollback &amp; Circuit Breaker labs</span></li>
+              <li><span class="dot dot-rust"></span><span>Shortlink, Rate Gateway, Broker, Ledger &amp; Zero-Copy Router</span></li>
+            </ul>
+          </div>
+          <div class="card-foot">
+            <span>Open Learn Rust Backend</span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
       </main>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <p id="empty-message">No courses matched your search.</p>
+        <button id="empty-reset" class="search-clear" type="button">Show all 11 courses</button>
+      </div>
 
       <footer class="site-footer">
         ©️ <a href="https://ajaytekam.in/" target="_blank" rel="noopener noreferrer">Ajay Tekam</a>
@@ -496,8 +1086,72 @@
         applyTheme(next);
       });
 
+      const searchInput = document.getElementById("course-search");
+      const searchCount = document.getElementById("search-count");
+      const searchClear = document.getElementById("search-clear");
+      const searchKbd = document.getElementById("search-kbd");
+      const emptyState = document.getElementById("empty-state");
+      const emptyMessage = document.getElementById("empty-message");
+      const emptyReset = document.getElementById("empty-reset");
+      const cards = Array.from(document.querySelectorAll("#course-grid .card")).map((el) => ({
+        el,
+        haystack: (el.textContent + " " + (el.getAttribute("href") || "")).toLowerCase()
+      }));
+
+      function filterCourses() {
+        const raw = searchInput.value.trim();
+        const terms = raw.toLowerCase().split(/\s+/).filter(Boolean);
+        let visible = 0;
+        for (const item of cards) {
+          const match = terms.length === 0 || terms.every((t) => item.haystack.includes(t));
+          item.el.hidden = !match;
+          if (match) visible++;
+        }
+        searchCount.textContent = `${visible} / ${cards.length}`;
+        searchClear.hidden = raw.length === 0;
+        searchKbd.hidden = raw.length > 0;
+        emptyState.hidden = visible > 0;
+        if (visible === 0) {
+          emptyMessage.textContent = `No courses matched "${raw}".`;
+        }
+      }
+
+      function clearSearch() {
+        searchInput.value = "";
+        filterCourses();
+        searchInput.focus();
+      }
+
+      searchInput.addEventListener("input", filterCourses);
+      searchInput.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (searchInput.value) {
+            searchInput.value = "";
+            filterCourses();
+          } else {
+            searchInput.blur();
+          }
+        }
+      });
+      searchClear.addEventListener("click", clearSearch);
+      emptyReset.addEventListener("click", clearSearch);
+      filterCourses();
+
       document.addEventListener("keydown", (e) => {
-        if (e.key.toLowerCase() === "t" && !e.metaKey && !e.ctrlKey && !e.altKey) btn.click();
+        const inInput = e.target.closest("input, textarea, select");
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+          return;
+        }
+        if (inInput) return;
+        if (e.key === "/") {
+          e.preventDefault();
+          searchInput.focus();
+        } else if (e.key.toLowerCase() === "t" && !e.metaKey && !e.ctrlKey && !e.altKey) {
+          btn.click();
+        }
       });
     </script>
   </body>

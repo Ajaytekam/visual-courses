@@ -28,7 +28,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html .nojekyll _site/
-          cp -r visual-go-course visual-rust-course Visual-react-course _site/
+          cp -r shells visual-go-course visual-rust-course Visual-react-course visual-bash-course visual-python-course visual-terraform-course visual-docker-course visual-gha-course visual-kubernetes-course visual-go-backend-course visual-rust-backend-course _site/
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

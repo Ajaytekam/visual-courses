@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Learn Go Backend · HTTP APIs, Middleware, Resilience &amp; Services</title>
+    <meta
+      name="description"
+      content="Learn Go Backend Development visually: hardened net/http servers, middleware pipelines, error contracts, worker pools, probes, graceful shutdown, slog observability, and 5 real backend projects running in Yaegi WASM."
+    />
+    <meta name="theme-color" content="#f3f0e9" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f1d1a'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='ui-monospace,monospace' font-size='11' font-weight='700' fill='%2372cfc3'%3EgoBE%3C/text%3E%3C/svg%3E"
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <header class="topbar" role="banner">
+        <div class="topbar-left">
+          <button
+            id="drawer-toggle"
+            class="icon-btn"
+            type="button"
+            aria-label="Toggle course sidebar"
+            aria-controls="sidebar"
+            aria-expanded="true"
+            title="Toggle course list ([)"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="18" x="3" y="3" rx="2" />
+              <path d="M9 3v18" />
+            </svg>
+          </button>
+          <a
+            class="icon-btn"
+            href="../"
+            aria-label="Return to Visual Courses home page"
+            title="All Visual Courses (Home)"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 10.5 12 3l9 7.5" />
+              <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5" />
+            </svg>
+          </a>
+          <a class="brand" href="#/net-http-mux/1" aria-label="Learn Go Backend home">
+            <span class="brand-mark" aria-hidden="true">go:srv</span>
+            <span class="brand-copy">
+              <strong>Learn Go Backend</strong>
+              <small>APIs, Middleware &amp; Production Services</small>
+            </span>
+          </a>
+        </div>
+
+        <div class="topbar-center">
+          <button
+            id="search-trigger"
+            class="search-trigger"
+            type="button"
+            aria-haspopup="dialog"
+            aria-label="Search lessons"
+          >
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <span>Search lessons, middleware, probes, workers, slog…</span>
+            <kbd>⌘K</kbd>
+          </button>
+        </div>
+
+        <div class="topbar-right">
+          <div class="progress-pill" id="overall-progress" title="Lessons completed">
+            <span class="progress-dot"></span>
+            <span id="progress-label">0 / 36</span>
+          </div>
+          <button
+            id="theme-toggle"
+            class="icon-btn"
+            type="button"
+            aria-label="Toggle color theme"
+            title="Toggle theme (T)"
+          >
+            <svg id="theme-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <aside id="sidebar" class="sidebar" aria-label="Course curriculum">
+          <div class="sidebar-head">
+            <div>
+              <p class="eyebrow">BACKEND TRACK</p>
+              <h2 class="sidebar-title">Go APIs → Production</h2>
+            </div>
+            <button
+              id="drawer-close"
+              class="icon-btn mobile-only"
+              type="button"
+              aria-label="Close course sidebar"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M18 6 6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+          <div class="sidebar-progress">
+            <div class="sidebar-progress-bar">
+              <div id="sidebar-progress-fill" style="width: 0%"></div>
+            </div>
+            <span id="sidebar-progress-text">0 of 36 lessons done</span>
+          </div>
+          <nav id="chapter-nav" class="chapter-nav"></nav>
+          <div class="sidebar-foot">
+            <button id="reset-progress" class="ghost-btn" type="button">Reset progress</button>
+            <p class="kbd-hint">Keys: <kbd>←</kbd> <kbd>→</kbd> step · <kbd>P</kbd> play · <kbd>R</kbd> replay · <kbd>[</kbd> menu</p>
+          </div>
+        </aside>
+
+        <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+        <main id="main" class="main" tabindex="-1">
+          <section class="lesson-header">
+            <div class="lesson-meta">
+              <span id="lesson-chapter" class="chapter-pill">01 · HTTP Foundations &amp; Routing</span>
+              <span id="step-tag" class="tag-pill tag-concept">CONCEPT</span>
+              <span id="step-counter" class="step-counter">Step 1 of 1</span>
+            </div>
+            <div class="lesson-title-row">
+              <div>
+                <h1 id="lesson-title">Hardened net/http ServeMux Routing</h1>
+                <p id="lesson-subtitle" class="lesson-subtitle"></p>
+              </div>
+              <div class="lesson-actions">
+                <button id="complete-toggle" class="pill-btn" type="button" aria-pressed="false">
+                  <span class="check-circle" aria-hidden="true">✓</span>
+                  <span id="complete-label">Mark done</span>
+                </button>
+                <button id="quiz-toggle" class="pill-btn pill-accent" type="button" aria-expanded="false">
+                  <span>Quick check</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section class="narration-bar" aria-live="polite">
+            <div class="narration-main">
+              <h2 id="step-title"></h2>
+              <p id="step-body"></p>
+            </div>
+            <div id="callout-box" class="callout-box" hidden></div>
+          </section>
+
+          <section id="interactive-bar" class="interactive-bar" hidden></section>
+
+          <section id="stage" class="stage" aria-label="Interactive visualization">
+            <article class="panel panel-code">
+              <header class="panel-head">
+                <div class="panel-title">
+                  <span class="stage-dot dot-code"></span>
+                  <span>Go Backend Code</span>
+                </div>
+                <div class="panel-tools">
+                  <span id="code-filename" class="code-filename">main.go</span>
+                  <button id="edit-toggle" class="mini-btn" type="button" aria-pressed="false" title="Edit code (E)">Edit</button>
+                  <button id="reset-code" class="mini-btn" type="button" hidden title="Reset to lesson snippet">Reset</button>
+                  <button id="copy-code" class="mini-btn" type="button" title="Copy code">Copy</button>
+                  <button id="playground-open" class="mini-btn" type="button" title="Open full-page Editor + Output playground (G)">⛶ Playground</button>
+                  <button id="stop-code" class="mini-btn mini-btn-warn" type="button" hidden title="Stop running execution">Stop</button>
+                  <button id="run-code" class="mini-btn mini-btn-run" type="button" title="Run in Yaegi Go WASM (⌘Enter)">▶ Run</button>
+                </div>
+              </header>
+              <div id="file-tabs" class="file-tabs" role="tablist" aria-label="Project files" hidden></div>
+              <div id="file-desc" class="file-desc" hidden></div>
+              <div class="code-surface" id="code-surface">
+                <pre id="code-view" class="code-view" tabindex="0" aria-label="Go backend source code"></pre>
+                <div id="code-editor-wrap" class="code-editor-wrap" hidden>
+                  <div id="code-gutter" class="code-gutter" aria-hidden="true"></div>
+                  <div class="code-editor-stack">
+                    <pre id="code-highlight" class="code-highlight" aria-hidden="true"></pre>
+                    <textarea
+                      id="code-editor"
+                      class="code-editor"
+                      spellcheck="false"
+                      autocomplete="off"
+                      autocapitalize="off"
+                      aria-label="Editable Go backend source code"
+                    ></textarea>
+                  </div>
+                </div>
+              </div>
+              <div class="code-footer">
+                <span id="wasm-status" class="wasm-status">Go WASM runtime loads on first Run · ⌘Enter</span>
+                <span id="edit-badge" class="edit-badge" hidden>modified</span>
+              </div>
+            </article>
+
+            <article class="panel panel-runtime">
+              <header class="panel-head">
+                <div class="panel-title">
+                  <span class="stage-dot dot-mem"></span>
+                  <span id="runtime-panel-title">Service Architecture &amp; State</span>
+                </div>
+                <div class="panel-tools">
+                  <span id="runtime-badge" class="runtime-badge">net/http</span>
+                  <button id="replay-btn" class="mini-btn" type="button" title="Replay step animation (R)">Replay</button>
+                </div>
+              </header>
+              <div id="runtime-view" class="runtime-view"></div>
+            </article>
+
+            <article class="panel panel-output">
+              <header class="panel-head">
+                <div class="panel-title">
+                  <span class="stage-dot dot-out"></span>
+                  <span id="output-panel-title">HTTP / Service Output</span>
+                </div>
+                <div class="panel-tools">
+                  <span id="output-status" class="status-pill status-ok">ready</span>
+                </div>
+              </header>
+              <div id="output-view" class="output-view"></div>
+            </article>
+          </section>
+
+          <section id="quiz-panel" class="quiz-panel" hidden aria-label="Lesson quick check"></section>
+
+          <footer class="step-dock" aria-label="Step navigation">
+            <div class="dock-left">
+              <button id="prev-btn" class="dock-btn" type="button" aria-label="Previous step">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m15 18-6-6 6-6" />
+                </svg>
+                <span>Back</span>
+              </button>
+              <button id="play-btn" class="dock-btn dock-play" type="button" aria-pressed="false" title="Autoplay steps (P)">
+                <svg id="play-icon" viewBox="0 0 24 24" width="15" height="15" fill="currentColor"></svg>
+                <span id="play-label">Play</span>
+              </button>
+              <label class="speed-select-wrap" title="Autoplay speed">
+                <span class="sr-only">Autoplay speed</span>
+                <select id="speed-select" class="speed-select" aria-label="Autoplay speed">
+                  <option value="5200">0.5×</option>
+                  <option value="3200" selected>1×</option>
+                  <option value="2000">1.5×</option>
+                  <option value="1300">2×</option>
+                </select>
+              </label>
+            </div>
+
+            <div id="step-dots" class="step-dots" role="tablist" aria-label="Lesson steps"></div>
+
+            <div class="dock-right">
+              <button id="next-btn" class="dock-btn dock-primary" type="button">
+                <span id="next-label">Next</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </button>
+            </div>
+          </footer>
+        </main>
+      </div>
+    </div>
+
+    <div id="palette-backdrop" class="palette-backdrop" hidden>
+      <div
+        class="palette"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="palette-heading"
+      >
+        <h2 id="palette-heading" class="sr-only">Search lessons</h2>
+        <div class="palette-search">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <input
+            id="palette-input"
+            type="text"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded="true"
+            aria-controls="palette-list"
+            placeholder="Jump to a lesson (e.g. mux, middleware, tx, slog, rate limit)…"
+            autocomplete="off"
+          />
+          <kbd>ESC</kbd>
+        </div>
+        <div id="palette-list" class="palette-list" role="listbox"></div>
+      </div>
+    </div>
+
+    <div id="playground-backdrop" class="playground-backdrop" hidden>
+      <div
+        class="playground-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="pg-title"
+      >
+        <header class="pg-head">
+          <div class="pg-title-wrap">
+            <span class="stage-dot dot-code"></span>
+            <h2 id="pg-title" class="pg-title">Playground</h2>
+            <span id="pg-filename" class="code-filename">main.go</span>
+            <span id="pg-modified" class="edit-badge" hidden>modified</span>
+          </div>
+          <div class="pg-actions">
+            <button id="pg-reset" class="mini-btn" type="button" hidden title="Reset to original snippet">Reset</button>
+            <button id="pg-copy" class="mini-btn" type="button" title="Copy code">Copy</button>
+            <button id="pg-stop" class="mini-btn mini-btn-warn" type="button" hidden title="Stop execution">Stop</button>
+            <button id="pg-run" class="mini-btn mini-btn-run" type="button" title="Run in Yaegi Go WASM (⌘Enter)">▶ Run</button>
+            <button id="pg-close" class="mini-btn" type="button" aria-label="Close playground" title="Close (Esc)">✕ Close</button>
+          </div>
+        </header>
+        <div class="pg-split">
+          <section class="panel panel-code pg-editor-pane" aria-label="Go editor">
+            <div class="code-surface pg-code-surface">
+              <div class="code-editor-wrap">
+                <div id="pg-gutter" class="code-gutter" aria-hidden="true"></div>
+                <div class="code-editor-stack">
+                  <pre id="pg-highlight" class="code-highlight" aria-hidden="true"></pre>
+                  <textarea
+                    id="pg-editor"
+                    class="code-editor"
+                    spellcheck="false"
+                    autocomplete="off"
+                    autocapitalize="off"
+                    aria-label="Playground Go code"
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+            <div class="code-footer">
+              <span>Edit Go backend code · Tab inserts 2 spaces · ⌘Enter to run</span>
+              <span id="pg-status" class="status-pill status-ok">ready</span>
+            </div>
+          </section>
+
+          <section class="panel panel-output pg-output-pane" aria-label="HTTP / Service Output">
+            <header class="panel-head">
+              <div class="panel-title">
+                <span class="stage-dot dot-out"></span>
+                <span>HTTP / Service Output</span>
+              </div>
+              <div class="panel-tools">
+                <span id="pg-out-status" class="status-pill status-ok">ready</span>
+              </div>
+            </header>
+            <div id="pg-output-view" class="output-view pg-output-view"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

@@ -896,6 +896,8 @@ kbd {
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.01em;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .stage-dot {
@@ -910,7 +912,10 @@ kbd {
 .panel-tools {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
   gap: 6px;
+  min-width: 0;
 }
 
 .code-filename,
@@ -945,6 +950,8 @@ kbd {
   font-size: 0.72rem;
   font-weight: 600;
   color: var(--ink-2);
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: all 0.14s;
 }
 
@@ -960,6 +967,10 @@ kbd {
 }
 
 .panel-code .panel-head {
+  min-height: 42px;
+  height: auto;
+  padding: 6px 12px 6px 14px;
+  flex-wrap: wrap;
   background: var(--code-head);
   border-bottom-color: #2f2c27;
   color: #e4ddd1;
@@ -968,6 +979,10 @@ kbd {
 .panel-code .code-filename {
   background: #2b2824;
   color: #a9a296;
+  max-width: 145px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .panel-code .mini-btn {
@@ -1897,6 +1912,7 @@ kbd {
   display: flex;
   align-items: center;
   gap: 6px;
+  flex-shrink: 0;
 }
 
 .dock-btn {
@@ -1957,6 +1973,9 @@ kbd {
   align-items: center;
   gap: 6px;
   padding: 0 4px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
 .step-dot {

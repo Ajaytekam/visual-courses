@@ -20,8 +20,13 @@ agy-reload.sh
 _site/
 *.log
 
-# Accidental Go test/build artifacts (keep visual-go-course/wasm/*.wasm tracked)
+# Accidental Go test/build artifacts (keep wasm/*.wasm tracked)
 yaegi-wasm-build/yaegi-wasm-build
+bash-wasm-build/bash-wasm-build
+terraform-wasm-build/terraform-wasm-build
+docker-wasm-build/docker-wasm-build
+gha-wasm-build/gha-wasm-build
+k8s-wasm-build/k8s-wasm-build
 *.test
 *.out
 
