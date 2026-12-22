@@ -1,0 +1,33 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Local helper scripts & env files
+agy-reload.sh
+.env
+.env.*
+
+# GitHub Pages local staging & logs
+_site/
+*.log
+
+# Accidental Go test/build artifacts (keep visual-go-course/wasm/*.wasm tracked)
+yaegi-wasm-build/yaegi-wasm-build
+*.test
+*.out
+
+# Node dependencies if used for local tooling (keep Visual-react-course/vendor/ tracked)
+node_modules/
+npm-debug.log*
+
+# agy reloader
+agy_reload.sh

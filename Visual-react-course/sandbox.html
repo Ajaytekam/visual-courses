@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self' blob:; img-src 'self' data:; connect-src 'none';"
+    />
+    <title>React Sandbox</title>
+    <style>
+      :root {
+        --bg: #fbfaf6;
+        --surface: #f5f2eb;
+        --line: #d4cec0;
+        --ink: #1f1d1a;
+        --accent: #e8714f;
+        --accent-ink: #a83f22;
+        --warn: #cf4e44;
+      }
+      [data-theme="dark"] {
+        --bg: #1c1b18;
+        --surface: #22201d;
+        --line: #3c3933;
+        --ink: #f1ede5;
+        --accent: #e8714f;
+        --accent-ink: #f4a083;
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      #root {
+        padding: 12px;
+      }
+      button {
+        padding: 5px 11px;
+        border-radius: 7px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        font: inherit;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        margin: 2px 4px 2px 0;
+      }
+      button:hover:not(:disabled) {
+        border-color: var(--accent);
+        color: var(--accent-ink);
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      input, select, textarea {
+        padding: 5px 9px;
+        border-radius: 7px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        font: inherit;
+        font-size: 0.86rem;
+        margin: 2px 4px 2px 0;
+      }
+      ul {
+        margin: 6px 0 0;
+        padding-left: 18px;
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.85em;
+      }
+      .err-box {
+        padding: 10px 12px;
+        border-radius: 8px;
+        background: rgba(207, 78, 68, 0.14);
+        border: 1px solid rgba(207, 78, 68, 0.45);
+        color: var(--warn);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.8rem;
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="./vendor/react-sandbox.js"></script>
+    <script src="./sandbox-runner.js"></script>
+  </body>
+</html>
